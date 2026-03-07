@@ -1,0 +1,11 @@
+python simple_model/test_model.py --pick-goal
+
+#python simple_model/rl_train.py --esdf simple_model/260123_preprocessed.npz --backend sb3
+python simple_model/test_model.py --esdf simple_model/260123_preprocessed.npz --pick-goal --show-map processed
+
+# 第一次训练，定期打点
+python simple_model/rl_train.py --esdf simple_model/260123_preprocessed.npz --backend sb3 --sb3-checkpoint-every 100000
+
+# 后续从约30万步热启动继续训（非完整续训）
+python simple_model/rl_train.py --esdf simple_model/260123_preprocessed.npz --backend sb3 --sb3-warm-start-step 300000
+

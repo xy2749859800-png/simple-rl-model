@@ -1,0 +1,6 @@
+# Minimal runtime requirements for this project
+numpy
+pybullet
+onnxruntime
+# For training/torch-based parts (optional):
+torch
